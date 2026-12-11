@@ -1,4 +1,4 @@
-﻿package com.example.contract_service.controller;
+package com.example.contract_service.controller;
 
 import com.example.contract_service.service.EmailService;
 

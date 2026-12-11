@@ -1,4 +1,4 @@
-﻿package com.example.contract_service.service;
+package com.example.contract_service.service;
 
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
