@@ -5,9 +5,11 @@ import com.example.contract_service.client.RoomClient;
 import com.example.contract_service.client.TenantClient;
 import com.example.contract_service.dto.RoomResponse;
 import com.example.contract_service.dto.TenantResponse;
+import com.example.contract_service.dto.event.ContractEvent;
 import com.example.contract_service.dto.request.ContractRequest;
 import com.example.contract_service.dto.response.ContractResponse;
 import com.example.contract_service.entity.Contract;
+import com.example.contract_service.producer.ContractProducer;
 import com.example.contract_service.repository.ContractRepository;
 
 import org.springframework.stereotype.Service;
@@ -24,15 +26,18 @@ public class ContractService {
     private final ContractRepository contractRepository;
     private final RoomClient roomClient;
     private final TenantClient tenantClient;
+    private final ContractProducer contractProducer;
 
     public ContractService(
             ContractRepository contractRepository,
             RoomClient roomClient,
-            TenantClient tenantClient) {
+            TenantClient tenantClient,
+            ContractProducer contractProducer) {
 
         this.contractRepository = contractRepository;
         this.roomClient = roomClient;
         this.tenantClient = tenantClient;
+        this.contractProducer = contractProducer;
     }
 
     // Tao hop dong moi
@@ -96,6 +101,21 @@ public class ContractService {
         // Cap nhat trang thai phong thanh RENTED
         roomClient.updateRoomStatus(room.getId(), "RENTED");
 
+        // Gui su kien CONTRACT_CREATED den Notification Service
+        ContractEvent createdEvent = new ContractEvent(
+                "CONTRACT_CREATED",
+                savedContract.getContractCode(),
+                savedContract.getRoomId(),
+                savedContract.getTenantId(),
+                savedContract.getStatus(),
+                "Hop dong moi da duoc tao thanh cong"
+        );
+
+        contractProducer.sendEvent(
+                "contract.created",
+                createdEvent
+        );
+
         // Tra ve thong tin hop dong
         return convertToResponse(savedContract, room, tenant);
     }
@@ -144,7 +164,11 @@ public class ContractService {
                         new RuntimeException(
                                 "Khong tim thay hop dong co ID: " + id));
 
+        // Luu thong tin truoc khi xoa
+        String contractCode = contract.getContractCode();
         Long roomId = contract.getRoomId();
+        Long tenantId = contract.getTenantId();
+        String status = contract.getStatus();
 
         // Xoa hop dong trong database
         contractRepository.delete(contract);
@@ -158,6 +182,21 @@ public class ContractService {
         if (!hasActiveContract) {
             roomClient.updateRoomStatus(roomId, "AVAILABLE");
         }
+
+        // Gui su kien CONTRACT_DELETED den Notification Service
+        ContractEvent deletedEvent = new ContractEvent(
+                "CONTRACT_DELETED",
+                contractCode,
+                roomId,
+                tenantId,
+                status,
+                "Hop dong da duoc xoa thanh cong"
+        );
+
+        contractProducer.sendEvent(
+                "contract.deleted",
+                deletedEvent
+        );
     }
 
     // Tao ma hop dong tu dong
