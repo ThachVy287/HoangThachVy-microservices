@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import roomService from './services/roomService'
 import tenantService from './services/tenantService'
 import contractService from './services/contractService'
+import { getCurrentUser } from './services/authService'
 import './App.css'
 
 const menuItems = [
@@ -52,6 +53,18 @@ function getErrorMessage(err, fallback) {
 
 function App() {
   const [activeMenu, setActiveMenu] = useState('dashboard')
+
+  // MOCK AUTHENTICATION
+  const currentUser = getCurrentUser()
+
+  useEffect(() => {
+    console.log('Thông tin tài khoản giả lập:', {
+      id: currentUser.id,
+      username: currentUser.username,
+      fullName: currentUser.fullName,
+      role: currentUser.role,
+    })
+  }, [])
 
   // ROOM
   const [rooms, setRooms] = useState([])
@@ -1040,7 +1053,7 @@ function App() {
             ROOM MANAGEMENT SYSTEM
           </span>
 
-          <h2>Xin chào, Quản trị viên! 👋</h2>
+          <h2>Xin chào, {currentUser.fullName}! 👋</h2>
 
           <p>
             Chào mừng bạn quay trở lại hệ thống quản lý phòng trọ.
@@ -1678,8 +1691,8 @@ function App() {
           <div className="user-avatar">AD</div>
 
           <div className="user-info">
-            <strong>Quản trị viên</strong>
-            <span>Administrator</span>
+            <strong>{currentUser.fullName}</strong>
+            <span>{currentUser.username} - {currentUser.role}</span>
           </div>
         </div>
       </aside>

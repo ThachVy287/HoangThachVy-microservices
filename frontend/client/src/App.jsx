@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import roomService from './services/roomService'
+import { getCurrentUser } from './services/authService'
 import './App.css'
 
 function formatPrice(price) {
@@ -14,6 +15,18 @@ function App() {
   const [keyword, setKeyword] = useState('')
   const [maxPrice, setMaxPrice] = useState('all')
   const [selectedRoom, setSelectedRoom] = useState(null)
+
+  // MOCK AUTHENTICATION
+  const currentUser = getCurrentUser()
+
+  useEffect(() => {
+    console.log('Thông tin tài khoản giả lập:', {
+      id: currentUser.id,
+      username: currentUser.username,
+      fullName: currentUser.fullName,
+      role: currentUser.role,
+    })
+  }, [])
 
   useEffect(() => {
     loadRooms()
