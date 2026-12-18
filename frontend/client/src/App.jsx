@@ -63,93 +63,150 @@ function App() {
             <a href="#contact">Liên hệ</a>
           </nav>
 
-          <a className="header-button" href="#rooms">Tìm phòng ngay</a>
+          <a className="header-button" href="#rooms">Tìm phòng ngay <span>→</span></a>
         </div>
       </header>
 
       <main>
         <section className="hero-section" id="home">
-          <div className="hero-content">
-            <span className="eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI HOMESTAY</span>
-            <h1>Tìm không gian sống<br />phù hợp với bạn</h1>
-            <p>
-              Khám phá những phòng trọ tiện nghi, sạch sẽ và phù hợp
-              với nhu cầu của bạn.
-            </p>
-            <a className="primary-button" href="#rooms">Khám phá phòng trọ <span>→</span></a>
-          </div>
-          <div className="hero-decoration">
-            <div className="hero-card">
-              <span className="hero-card-icon">⌂</span>
-              <div>
-                <strong>Không gian lý tưởng</strong>
-                <small>Tìm nơi ở phù hợp mỗi ngày</small>
+          <div className="hero-inner">
+            <div className="hero-content">
+              <div className="hero-label">
+                <span className="hero-label-dot"></span>
+                NỀN TẢNG TÌM KIẾM PHÒNG TRỌ
               </div>
+
+              <h1>
+                Tìm nơi ở lý tưởng
+                <br />
+                <span>dễ dàng hơn</span> mỗi ngày
+              </h1>
+
+              <p>
+                Khám phá những căn phòng trọ phù hợp với ngân sách,
+                nhu cầu và phong cách sống của bạn.
+              </p>
+
+              <div className="hero-actions">
+                <a className="primary-button" href="#rooms">
+                  Khám phá phòng trọ <span>→</span>
+                </a>
+                <a className="hero-secondary-link" href="#about">
+                  Tìm hiểu thêm <span>↗</span>
+                </a>
+              </div>
+
+              <div className="hero-trust">
+                <div className="trust-icon">✓</div>
+                <span>Thông tin phòng được cập nhật từ hệ thống</span>
+              </div>
+            </div>
+
+            <div className="hero-visual">
+              <div className="hero-image-frame">
+                <img src="/src/assets/hero.png" alt="Không gian phòng trọ" />
+                <div className="hero-image-overlay"></div>
+                <div className="hero-floating-card">
+                  <div className="floating-icon">⌂</div>
+                  <div>
+                    <strong>Không gian của bạn</strong>
+                    <span>Bắt đầu từ một lựa chọn tốt</span>
+                  </div>
+                </div>
+                <div className="hero-image-tag">
+                  <span>✦</span> Tìm nơi phù hợp
+                </div>
+              </div>
+              <div className="hero-circle-decoration"></div>
+              <div className="hero-small-decoration">+</div>
             </div>
           </div>
         </section>
 
         <section className="search-section" id="rooms">
           <div className="section-heading">
-            <span className="eyebrow">DANH SÁCH PHÒNG</span>
+            <div className="section-eyebrow">KHÔNG GIAN DÀNH CHO BẠN</div>
             <h2>Khám phá phòng trọ</h2>
-            <p>Tìm kiếm căn phòng phù hợp với ngân sách và nhu cầu của bạn.</p>
+            <p>
+              Tìm kiếm và lựa chọn căn phòng phù hợp với nhu cầu của bạn.
+            </p>
           </div>
 
           <div className="search-panel">
-            <div className="search-field">
-              <label htmlFor="keyword">Từ khóa tìm kiếm</label>
-              <input
-                id="keyword"
-                value={keyword}
-                onChange={(event) => setKeyword(event.target.value)}
-                placeholder="Nhập mã phòng hoặc tên phòng..."
-              />
+            <div className="search-field keyword-field">
+              <label htmlFor="keyword">Bạn đang tìm kiếm?</label>
+              <div className="input-wrapper">
+                <span className="input-icon">⌕</span>
+                <input
+                  id="keyword"
+                  value={keyword}
+                  onChange={(event) => setKeyword(event.target.value)}
+                  placeholder="Nhập mã phòng hoặc tên phòng..."
+                />
+              </div>
             </div>
 
-            <div className="search-field">
-              <label htmlFor="maxPrice">Mức giá tối đa</label>
-              <select
-                id="maxPrice"
-                value={maxPrice}
-                onChange={(event) => setMaxPrice(event.target.value)}
-              >
-                <option value="all">Tất cả mức giá</option>
-                <option value="2000000">Dưới 2 triệu</option>
-                <option value="3000000">Dưới 3 triệu</option>
-                <option value="5000000">Dưới 5 triệu</option>
-                <option value="7000000">Dưới 7 triệu</option>
-              </select>
+            <div className="search-field price-field">
+              <label htmlFor="maxPrice">Ngân sách mỗi tháng</label>
+              <div className="input-wrapper">
+                <span className="input-icon">₫</span>
+                <select
+                  id="maxPrice"
+                  value={maxPrice}
+                  onChange={(event) => setMaxPrice(event.target.value)}
+                >
+                  <option value="all">Tất cả mức giá</option>
+                  <option value="2000000">Dưới 2 triệu</option>
+                  <option value="3000000">Dưới 3 triệu</option>
+                  <option value="5000000">Dưới 5 triệu</option>
+                  <option value="7000000">Dưới 7 triệu</option>
+                </select>
+              </div>
             </div>
 
             <button className="search-button" onClick={loadRooms}>
-              Làm mới danh sách
+              <span>↻</span> Làm mới
             </button>
           </div>
 
-          <div className="room-summary">
-            <span>Phòng còn trống</span>
-            <strong>{totalAvailable}</strong>
+          <div className="room-toolbar">
+            <div>
+              <h3>Phòng trọ đang có</h3>
+              <p>Danh sách những căn phòng hiện đang còn trống</p>
+            </div>
+            <div className="room-count">
+              <span className="count-dot"></span>
+              <strong>{totalAvailable}</strong> phòng còn trống
+            </div>
           </div>
 
           {loading && (
-            <div className="notice">Đang tải danh sách phòng trọ...</div>
+            <div className="notice loading-notice">
+              <div className="loading-spinner"></div>
+              <span>Đang tải danh sách phòng trọ...</span>
+            </div>
           )}
 
           {!loading && error && (
             <div className="notice error-notice">
-              <p>{error}</p>
-              <button className="retry-button" onClick={loadRooms}>Thử lại</button>
+              <div className="notice-icon">!</div>
+              <div>
+                <strong>Không thể tải dữ liệu</strong>
+                <p>{error}</p>
+                <button className="retry-button" onClick={loadRooms}>
+                  Thử kết nối lại
+                </button>
+              </div>
             </div>
           )}
 
           {!loading && !error && availableRooms.length === 0 && (
             <div className="empty-state">
               <div className="empty-icon">⌂</div>
-              <h3>Chưa có phòng trống phù hợp</h3>
+              <h3>Chưa tìm thấy phòng phù hợp</h3>
               <p>
-                Hiện chưa có phòng nào ở trạng thái còn trống hoặc phù hợp
-                với điều kiện tìm kiếm của bạn.
+                Hiện chưa có phòng nào còn trống hoặc phù hợp với
+                điều kiện tìm kiếm của bạn.
               </p>
               <button
                 className="retry-button"
@@ -169,20 +226,44 @@ function App() {
               {availableRooms.map((room) => (
                 <article className="room-card" key={room.id}>
                   <div className="room-image">
-                    <span className="room-image-icon">⌂</span>
-                    <span className="available-badge">Còn trống</span>
-                  </div>
-                  <div className="room-card-content">
-                    <div className="room-code">{room.roomCode}</div>
-                    <h3>{room.roomName}</h3>
-                    <div className="room-info">
-                      <span>▱ {room.area} m²</span>
-                      <span>✓ Có sẵn</span>
+                    <div className="room-image-placeholder">
+                      <span>⌂</span>
+                      <small>HOMESTAY</small>
                     </div>
+                    <span className="available-badge">
+                      <span></span> Còn trống
+                    </span>
+                    <span className="room-image-code">{room.roomCode}</span>
+                  </div>
+
+                  <div className="room-card-content">
+                    <div className="room-card-top">
+                      <span className="room-type-label">PHÒNG CHO THUÊ</span>
+                    </div>
+
+                    <h3>{room.roomName}</h3>
+
+                    <div className="room-info">
+                      <span><b>▱</b> {room.area} m²</span>
+                      <span><b>✓</b> Sẵn sàng thuê</span>
+                    </div>
+
+                    {room.description && (
+                      <p className="room-description">{room.description}</p>
+                    )}
+
+                    <div className="room-card-divider"></div>
+
                     <div className="room-card-bottom">
-                      <strong>{formatPrice(room.monthlyPrice)}</strong>
-                      <button onClick={() => setSelectedRoom(room)}>
-                        Chi tiết
+                      <div className="room-price">
+                        <strong>{formatPrice(room.monthlyPrice)}</strong>
+                        <span>Giá thuê hàng tháng</span>
+                      </div>
+                      <button
+                        className="detail-button"
+                        onClick={() => setSelectedRoom(room)}
+                      >
+                        Chi tiết <span>→</span>
                       </button>
                     </div>
                   </div>
@@ -193,30 +274,79 @@ function App() {
         </section>
 
         <section className="about-section" id="about">
-          <div>
-            <span className="eyebrow">VỀ CHÚNG TÔI</span>
-            <h2>Giúp bạn tìm được nơi ở phù hợp</h2>
+          <div className="about-visual">
+            <div className="about-visual-main">
+              <span className="about-home-icon">⌂</span>
+              <strong>HomeStay</strong>
+              <span>Tìm nơi ở phù hợp với bạn</span>
+            </div>
+            <div className="about-decoration-circle"></div>
           </div>
-          <p>
-            HomeStay là giao diện tìm kiếm phòng trọ trực tuyến, giúp người
-            thuê dễ dàng xem thông tin phòng, diện tích, giá thuê và tình
-            trạng phòng được cập nhật từ hệ thống.
-          </p>
+
+          <div className="about-content">
+            <div className="section-eyebrow">VỀ HOMESTAY</div>
+            <h2>Một nơi ở phù hợp tạo nên khởi đầu tốt đẹp</h2>
+            <p>
+              HomeStay là giao diện tìm kiếm phòng trọ trực tuyến,
+              giúp người thuê dễ dàng xem thông tin phòng, diện tích,
+              giá thuê và tình trạng phòng được cập nhật từ hệ thống.
+            </p>
+
+            <div className="about-points">
+              <div className="about-point">
+                <span>✓</span>
+                <div>
+                  <strong>Thông tin rõ ràng</strong>
+                  <p>Xem mã phòng, diện tích và giá thuê.</p>
+                </div>
+              </div>
+              <div className="about-point">
+                <span>✓</span>
+                <div>
+                  <strong>Tìm kiếm thuận tiện</strong>
+                  <p>Lọc phòng theo từ khóa và ngân sách.</p>
+                </div>
+              </div>
+              <div className="about-point">
+                <span>✓</span>
+                <div>
+                  <strong>Dữ liệu cập nhật</strong>
+                  <p>Thông tin được lấy trực tiếp từ hệ thống.</p>
+                </div>
+              </div>
+            </div>
+
+            <a className="primary-button about-button" href="#rooms">
+              Tìm phòng ngay <span>→</span>
+            </a>
+          </div>
         </section>
 
         <section className="contact-section" id="contact">
-          <h2>Bạn đang tìm phòng trọ?</h2>
-          <p>Khám phá danh sách phòng và lựa chọn nơi ở phù hợp với bạn.</p>
-          <a className="primary-button" href="#rooms">Xem danh sách phòng</a>
+          <div className="contact-decoration">⌂</div>
+          <div className="contact-content">
+            <span className="contact-eyebrow">HOMESTAY - YOUR NEW BEGINNING</span>
+            <h2>Hành trình tìm nơi ở mới bắt đầu từ đây</h2>
+            <p>
+              Khám phá danh sách phòng và lựa chọn không gian sống
+              phù hợp với bạn.
+            </p>
+            <a className="contact-button" href="#rooms">
+              Xem danh sách phòng <span>→</span>
+            </a>
+          </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <a className="brand footer-brand" href="#home">
-          <span className="brand-icon">⌂</span>
-          <span>Home<span className="brand-highlight">Stay</span></span>
-        </a>
-        <p>© 2026 HomeStay - Hệ thống quản lý phòng trọ</p>
+        <div className="footer-inner">
+          <a className="brand footer-brand" href="#home">
+            <span className="brand-icon">⌂</span>
+            <span>Home<span className="brand-highlight">Stay</span></span>
+          </a>
+          <p>© 2026 HomeStay - Hệ thống quản lý phòng trọ</p>
+          <a className="back-to-top" href="#home">Lên đầu trang ↑</a>
+        </div>
       </footer>
 
       {selectedRoom && (
@@ -229,16 +359,48 @@ function App() {
             >
               ×
             </button>
-            <span className="eyebrow">THÔNG TIN PHÒNG</span>
-            <h2>{selectedRoom.roomName}</h2>
-            <p><strong>Mã phòng:</strong> {selectedRoom.roomCode}</p>
-            <p><strong>Diện tích:</strong> {selectedRoom.area} m²</p>
-            <p><strong>Giá thuê:</strong> {formatPrice(selectedRoom.monthlyPrice)}</p>
-            <p><strong>Trạng thái:</strong> Còn trống</p>
-            <p><strong>Mô tả:</strong> {selectedRoom.description || 'Chưa có mô tả.'}</p>
-            <button className="search-button modal-action" onClick={() => setSelectedRoom(null)}>
-              Đóng thông tin
-            </button>
+
+            <div className="modal-image">
+              <span>⌂</span>
+              <small>HOMESTAY</small>
+              <span className="available-badge">
+                <span></span> Còn trống
+              </span>
+            </div>
+
+            <div className="modal-content">
+              <span className="section-eyebrow">THÔNG TIN PHÒNG</span>
+              <div className="modal-room-code">{selectedRoom.roomCode}</div>
+              <h2>{selectedRoom.roomName}</h2>
+
+              <div className="modal-price">
+                <strong>{formatPrice(selectedRoom.monthlyPrice)}</strong>
+                <span>Giá thuê hàng tháng</span>
+              </div>
+
+              <div className="modal-details">
+                <div>
+                  <span>Diện tích</span>
+                  <strong>{selectedRoom.area} m²</strong>
+                </div>
+                <div>
+                  <span>Trạng thái</span>
+                  <strong className="modal-available">Còn trống</strong>
+                </div>
+              </div>
+
+              <div className="modal-description">
+                <strong>Mô tả phòng</strong>
+                <p>{selectedRoom.description || 'Chưa có mô tả cho phòng này.'}</p>
+              </div>
+
+              <button
+                className="search-button modal-action"
+                onClick={() => setSelectedRoom(null)}
+              >
+                Đóng thông tin
+              </button>
+            </div>
           </div>
         </div>
       )}
